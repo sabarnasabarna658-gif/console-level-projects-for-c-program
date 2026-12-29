@@ -1,28 +1,55 @@
-/******************************************************************************
-
-Welcome to GDB Online.
-  GDB online is an online compiler and debugger tool for C, C++, Python, PHP, Ruby, 
-  C#, OCaml, VB, Perl, Swift, Prolog, Javascript, Pascal, COBOL, HTML, CSS, JS
-  Code, Compile, Run and Debug online from anywhere in world.
-
-*******************************************************************************/
 #include <stdio.h>
+#include <stdlib.h>
 
-int main()
-{
-    int i, j;
-    for (i = 1; i <= 5; i++) {
-        for (j = 1; j <= 5; j++) {
-            if (i == 1 || i == 3 || i == 5) {
-                printf("*");
-            } else if ((i == 2 && j == 1) || (i == 4 && j == 5)) {
-                printf("*");
-            } else {
-                printf(" ");
-            }
-        }
-        printf("\n");
+struct node {
+    int data;
+    struct node *next;
+};
+
+struct node *head = NULL, *tail = NULL;
+
+void deleteatfront() {
+    if (head == NULL) return;
+    struct node *temp = head;
+    head = head->next;
+    if (head == NULL) tail = NULL;
+    free(temp);
+}
+
+void deleteatend() {
+    if (head == NULL) return;
+    if (head == tail) {
+        free(head);
+        head = tail = NULL;
+        return;
     }
-    return 0;
+    struct node *temp = head;
+    while (temp->next != tail) temp = temp->next;
+    free(tail);
+    tail = temp;
+    tail->next = NULL;
+}
 
+
+void print() {
+    for (struct node *t = head; t; t = t->next) printf("%d -> ", t->data);
+    printf("NULL\n");
+}
+
+int main() {
+    struct node *a = malloc(sizeof(*a));
+    a->data = 10;
+    a->next = NULL;
+    struct node *b = malloc(sizeof(*b));
+    b->data = 20;
+    b->next = NULL;
+    a->next = b;
+    head = a; tail = b;
+
+    print();
+    deleteatfront();
+    print();
+    deleteatend();
+    print();
+    return 0;
 }
